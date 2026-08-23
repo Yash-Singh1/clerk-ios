@@ -26,7 +26,7 @@ import SwiftUI
 ///
 /// ```swift
 /// struct HomeView: View {
-///   @Environment(Clerk.self) private var clerk
+///   @EnvironmentObject private var clerk: Clerk
 ///   @State private var authIsPresented = false
 ///
 ///   var body: some View {
@@ -53,7 +53,7 @@ import SwiftUI
 ///
 /// ```swift
 /// struct ProfileView: View {
-///   @Environment(Clerk.self) private var clerk
+///   @EnvironmentObject private var clerk: Clerk
 ///
 ///   var body: some View {
 ///     Group {
@@ -71,9 +71,9 @@ public struct AuthView: View {
   @Environment(\.clerkTheme) private var theme
   @Environment(\.dismiss) var dismiss
   @Environment(\.clerkHostDismissAction) var hostDismissAction
-  @State var navigation: AuthNavigation
+  @StateObject var navigation: AuthNavigation
 
-  @State var authState: AuthState
+  @StateObject var authState: AuthState
 
   private let config: AuthConfig
 
@@ -88,7 +88,7 @@ public struct AuthView: View {
 
   @State var reportedConflictingAuthFlowOwnerId: UUID?
 
-  @State private var codeLimiter = CodeLimiter()
+  @StateObject private var codeLimiter = CodeLimiter()
 
   /// The authentication mode that determines which flows are available to the user.
   public enum Mode: String {
@@ -163,8 +163,10 @@ public struct AuthView: View {
     config: AuthConfig,
     onAuthComplete: @escaping @MainActor () -> Void
   ) {
-    _navigation = State(initialValue: AuthNavigation(preferredEmailStrategy: config.preferredEmailStrategy))
-    _authState = State(initialValue: AuthState(mode: mode, config: config))
+    let navigation = AuthNavigation(preferredEmailStrategy: config.preferredEmailStrategy)
+    let authState = AuthState(mode: mode, config: config)
+    _navigation = StateObject(wrappedValue: navigation)
+    _authState = StateObject(wrappedValue: authState)
     self.isDismissible = isDismissible
     self.config = config
     self.onAuthComplete = onAuthComplete

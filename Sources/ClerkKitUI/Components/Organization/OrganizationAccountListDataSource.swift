@@ -5,21 +5,20 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
-import Observation
 
 @MainActor
-@Observable
 final class OrganizationAccountListDataSource: OrganizationScopedContent {
   let scope: OrganizationUserScope
   let memberships: OrganizationPagedList<OrganizationMembership, Void>
   let invitations: OrganizationPagedList<UserOrganizationInvitation, Void>
   let suggestions: OrganizationPagedList<OrganizationSuggestion, Void>
-  private(set) var creationDefaults: OrganizationCreationDefaults?
-  var error: Error?
-  private var isLoadingCreationDefaults: Bool
-  @ObservationIgnored private var creationDefaultsTask: Task<Void, Never>?
-  @ObservationIgnored private var isRetired = false
+  @Published private(set) var creationDefaults: OrganizationCreationDefaults?
+  @Published var error: Error?
+  @Published private var isLoadingCreationDefaults: Bool
+  private var creationDefaultsTask: Task<Void, Never>?
+  private var isRetired = false
 
   var isLoading: Bool {
     memberships.isLoading || invitations.isLoading || suggestions.isLoading || isLoadingCreationDefaults
@@ -43,6 +42,8 @@ final class OrganizationAccountListDataSource: OrganizationScopedContent {
     memberships.pager.hasNextPage || invitations.pager.hasNextPage || suggestions.pager.hasNextPage
   }
 
+  private var changes: AnyCancellable?
+
   init(scope: OrganizationUserScope, pageSize: Int = 10) {
     let user = scope.user
     self.scope = scope
@@ -63,6 +64,8 @@ final class OrganizationAccountListDataSource: OrganizationScopedContent {
     memberships.onError = reportError
     invitations.onError = reportError
     suggestions.onError = reportError
+    changes = Publishers.Merge3(memberships.objectWillChange, invitations.objectWillChange, suggestions.objectWillChange)
+      .sink { [weak self] in self?.objectWillChange.send() }
   }
 
   func start() {

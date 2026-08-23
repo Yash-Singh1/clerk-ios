@@ -10,7 +10,7 @@ import SwiftUI
 struct OrganizationMembersTabView: View {
   @Environment(\.clerkTheme) private var theme
 
-  let dataSource: OrganizationMembersDataSource
+  @ObservedObject var dataSource: OrganizationMembersDataSource
 
   @State private var searchDebounceTask: Task<Void, Never>?
 

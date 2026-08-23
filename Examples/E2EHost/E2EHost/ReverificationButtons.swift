@@ -14,7 +14,7 @@ struct ReverificationButtons: View {
   /// requirement on the session token.
   static let protectedActionRequirement = ReverificationConfig.custom(level: .firstFactor, afterMinutes: 1)
 
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   @State private var protectedActionSheetIsPresented = false
   @State private var result: String?

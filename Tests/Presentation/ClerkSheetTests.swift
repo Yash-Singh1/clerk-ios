@@ -182,7 +182,7 @@ private final class FooterVisibilityLog {
 
 private struct FooterVisibilityProbe: View {
   let log: FooterVisibilityLog
-  @Environment(\.securedByClerkFooterIsHidden) private var isHidden
+  @SwiftUI.Environment(\.securedByClerkFooterIsHidden) private var isHidden
 
   var body: some View {
     Color.clear

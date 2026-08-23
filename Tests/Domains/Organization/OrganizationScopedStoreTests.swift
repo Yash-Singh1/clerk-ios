@@ -95,7 +95,6 @@ struct OrganizationScopedStoreTests {
 }
 
 @MainActor
-@Observable
 private final class FakeContent: OrganizationScopedContent {
   let scope: OrganizationScope
   var starts = 0

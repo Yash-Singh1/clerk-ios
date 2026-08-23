@@ -45,7 +45,7 @@ struct PhoneSMSOTPView: View {
 }
 
 struct PhoneSMSOTPSignInView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var phoneNumber = ""
   @State private var code = ""
   @State private var isVerifying = false
@@ -107,7 +107,7 @@ struct PhoneSMSOTPSignInView: View {
 }
 
 struct PhoneSMSOTPSignUpView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var phoneNumber = ""
   @State private var code = ""
   @State private var isVerifying = false

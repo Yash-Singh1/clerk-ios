@@ -5,20 +5,20 @@
 
 #if os(iOS) || os(macOS)
 
+import Combine
 import PhoneNumberKit
 import SwiftUI
 
 extension ClerkPhoneNumberField {
-  @Observable
   @MainActor
-  final class PhoneNumberModel {
+  final class PhoneNumberModel: ObservableObject {
     private static let maxCallingCodeLength = 3
 
     private let utility = PhoneNumberUtility.shared
     let partialFormatter: PartialFormatter
 
     let defaultCountry: ClerkPhoneCountry
-    var currentCountry: ClerkPhoneCountry {
+    @Published var currentCountry: ClerkPhoneCountry {
       didSet {
         partialFormatter.defaultRegion = currentCountry.code
       }
@@ -125,7 +125,7 @@ extension ClerkPhoneNumberField {
 
 struct ClerkPhoneNumberField: View {
   @Environment(\.clerkTheme) private var theme
-  @State private var phoneNumberModel = PhoneNumberModel()
+  @StateObject private var phoneNumberModel = PhoneNumberModel()
   @State private var reservedHeight: CGFloat?
   @State var displayText = ""
   @FocusState private var isFocused: Bool
@@ -249,9 +249,8 @@ struct ClerkPhoneNumberField: View {
               #if os(iOS)
               .keyboardType(.numberPad)
               #endif
-              .animation(.default.delay(0.2)) {
-                $0.tint(isFocusedOrFilled ? theme.colors.primary : .clear)
-              }
+              .tint(isFocusedOrFilled ? theme.colors.primary : .clear)
+              .animation(.default.delay(0.2), value: isFocusedOrFilled)
               .onChange(of: displayText) { _, newValue in
                 textDidUpdate(text: newValue)
               }
@@ -304,6 +303,7 @@ struct ClerkPhoneNumberField: View {
   }
 }
 
+@available(iOS 17.0, macOS 14.0, *)
 #Preview {
   @Previewable @State var emptyEmail = ""
   @Previewable @State var filledEmail = "5555550100"

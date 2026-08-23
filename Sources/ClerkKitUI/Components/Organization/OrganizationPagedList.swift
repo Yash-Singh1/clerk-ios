@@ -5,8 +5,8 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
-import Observation
 
 enum OrganizationListMutation: Equatable {
   case updating
@@ -16,8 +16,7 @@ enum OrganizationListMutation: Equatable {
 }
 
 @MainActor
-@Observable
-final class OrganizationPagedList<Item: Codable & Sendable & Identifiable, Query: Sendable> {
+final class OrganizationPagedList<Item: Codable & Sendable & Identifiable, Query: Sendable>: ObservableObject {
   typealias Fetch = @MainActor (_ query: Query, _ offset: Int, _ includeClient: Bool) async throws -> ClerkPaginatedResponse<Item>
 
   enum Patch {
@@ -27,22 +26,22 @@ final class OrganizationPagedList<Item: Codable & Sendable & Identifiable, Query
     case reload
   }
 
-  private(set) var pager = OrganizationAccountListPager<Item>()
-  private(set) var isLoading: Bool
-  private(set) var hasLoaded = false
-  private(set) var query: Query?
-  private(set) var mutations: [Item.ID: OrganizationListMutation] = [:]
+  @Published private(set) var pager = OrganizationAccountListPager<Item>()
+  @Published private(set) var isLoading: Bool
+  @Published private(set) var hasLoaded = false
+  @Published private(set) var query: Query?
+  @Published private(set) var mutations: [Item.ID: OrganizationListMutation] = [:]
 
-  @ObservationIgnored var onError: (@MainActor (Error) -> Void)?
-  @ObservationIgnored private let name: String
-  @ObservationIgnored private let fetch: Fetch
-  @ObservationIgnored private var generation = 0
-  @ObservationIgnored private var pageLoads = 0
-  @ObservationIgnored private var isRetired = false
-  @ObservationIgnored private var reloadTask: Task<Void, Never>?
-  @ObservationIgnored private var reloadIncludesClient = false
-  @ObservationIgnored private var loadMoreTask: Task<Void, Never>?
-  @ObservationIgnored private var loadMoreAfterReload = false
+  var onError: (@MainActor (Error) -> Void)?
+  private let name: String
+  private let fetch: Fetch
+  private var generation = 0
+  private var pageLoads = 0
+  private var isRetired = false
+  private var reloadTask: Task<Void, Never>?
+  private var reloadIncludesClient = false
+  private var loadMoreTask: Task<Void, Never>?
+  private var loadMoreAfterReload = false
 
   init(name: String, isLoading: Bool, fetch: @escaping Fetch) {
     self.name = name

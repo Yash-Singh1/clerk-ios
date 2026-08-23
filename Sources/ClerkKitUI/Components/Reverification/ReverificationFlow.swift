@@ -6,11 +6,11 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
 
 @MainActor
-@Observable
-final class ReverificationFlow {
+final class ReverificationFlow: ObservableObject {
   enum Stage: Hashable {
     case firstFactor
     case secondFactor
@@ -44,10 +44,10 @@ final class ReverificationFlow {
   }
 
   let level: SessionVerification.Level
-  private(set) var session: Session?
-  private(set) var verification: SessionVerification?
-  private(set) var phase = Phase.starting
-  var path: [Destination] = []
+  @Published private(set) var session: Session?
+  @Published private(set) var verification: SessionVerification?
+  @Published private(set) var phase = Phase.starting
+  @Published var path: [Destination] = []
 
   var isComplete: Bool {
     if case .complete = phase { true } else { false }
@@ -57,16 +57,16 @@ final class ReverificationFlow {
     if case .failed(let error) = phase { error } else { nil }
   }
 
-  private(set) var hasLocalBiometricCredential = false
+  @Published private(set) var hasLocalBiometricCredential = false
 
-  var newPassword = ""
-  var confirmNewPassword = ""
-  var signOutOfOtherSessions = false
-  var newPasswordError: Error?
+  @Published var newPassword = ""
+  @Published var confirmNewPassword = ""
+  @Published var signOutOfOtherSessions = false
+  @Published var newPasswordError: Error?
   let callerChoseNewPassword: Bool
-  private(set) var resetsWithCallersPassword: Bool
-  private var passwordResetReason: PasswordResetReason?
-  private(set) var passwordReset: ReverificationResult.PasswordReset?
+  @Published private(set) var resetsWithCallersPassword: Bool
+  @Published private var passwordResetReason: PasswordResetReason?
+  @Published private(set) var passwordReset: ReverificationResult.PasswordReset?
 
   init(level: SessionVerification.Level, callerPasswordReset: ReverificationResult.PasswordReset? = nil) {
     self.level = level

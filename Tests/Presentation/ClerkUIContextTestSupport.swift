@@ -70,15 +70,15 @@ extension View {
 struct ContextProbe: View {
   let log: ContextProbeLog
 
-  @Environment(Clerk.self) private var clerk: Clerk?
-  @Environment(CodeLimiter.self) private var codeLimiter: CodeLimiter?
-  @Environment(AuthState.self) private var authState: AuthState?
-  @Environment(AuthNavigation.self) private var authNavigation: AuthNavigation?
-  @Environment(UserProfileSheetNavigation.self) private var userProfileSheetNavigation: UserProfileSheetNavigation?
-  @Environment(UserProfileBuiltInRouter.self) private var userProfileBuiltInRouter: UserProfileBuiltInRouter?
-  @Environment(OrganizationProfileBuiltInRouter.self) private var organizationProfileBuiltInRouter: OrganizationProfileBuiltInRouter?
-  @Environment(ReverificationFlow.self) private var reverificationFlow: ReverificationFlow?
-  @Environment(\.clerkTheme) private var theme
+  @ClerkKitUI.Environment(Clerk.self) private var clerk: Clerk?
+  @ClerkKitUI.Environment(CodeLimiter.self) private var codeLimiter: CodeLimiter?
+  @ClerkKitUI.Environment(AuthState.self) private var authState: AuthState?
+  @ClerkKitUI.Environment(AuthNavigation.self) private var authNavigation: AuthNavigation?
+  @ClerkKitUI.Environment(UserProfileSheetNavigation.self) private var userProfileSheetNavigation: UserProfileSheetNavigation?
+  @ClerkKitUI.Environment(UserProfileBuiltInRouter.self) private var userProfileBuiltInRouter: UserProfileBuiltInRouter?
+  @ClerkKitUI.Environment(OrganizationProfileBuiltInRouter.self) private var organizationProfileBuiltInRouter: OrganizationProfileBuiltInRouter?
+  @ClerkKitUI.Environment(ReverificationFlow.self) private var reverificationFlow: ReverificationFlow?
+  @SwiftUI.Environment(\.clerkTheme) private var theme
 
   var body: some View {
     Color.clear

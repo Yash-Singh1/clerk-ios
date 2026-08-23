@@ -203,7 +203,7 @@ struct AddMfaSmsRow: View {
         isSelected ? theme.colors.primary : theme.colors.inputBorder
       )
       .frame(width: 20, height: 20)
-      .contentTransition(.symbolEffect(.replace.offUp))
+      .clerkSymbolReplaceOffUpTransition()
   }
 
   var body: some View {
@@ -230,12 +230,14 @@ struct AddMfaSmsRow: View {
   }
 }
 
+@available(iOS 17.0, macOS 14.0, *)
 #Preview {
   UserProfileMfaAddSmsView()
     .clerkPreview()
     .environment(\.clerkTheme, .clerk)
 }
 
+@available(iOS 17.0, macOS 14.0, *)
 #Preview("Row") {
   @Previewable @State var selectedPhoneNumber: ClerkKit.PhoneNumber?
   let phoneNumbers: [ClerkKit.PhoneNumber] = [.mock, .mockMfa]

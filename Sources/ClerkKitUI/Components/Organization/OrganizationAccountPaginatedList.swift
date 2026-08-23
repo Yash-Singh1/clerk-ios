@@ -55,9 +55,12 @@ struct OrganizationAccountPaginatedList<Item: Identifiable & Codable & Sendable,
             .frame(maxWidth: .infinity)
             .padding(.vertical, 32)
         } else if pager.items.isEmpty, let emptyState {
-          emptyState()
-            .frame(maxWidth: .infinity)
-            .containerRelativeFrame(.vertical, count: 5, span: 4, spacing: 0)
+          if #available(iOS 17, *) {
+            emptyState().frame(maxWidth: .infinity)
+              .containerRelativeFrame(.vertical, count: 5, span: 4, spacing: 0)
+          } else {
+            emptyState().frame(maxWidth: .infinity, maxHeight: .infinity)
+          }
         } else if !pager.items.isEmpty {
           Divider()
             .spanningSideSafeAreas()

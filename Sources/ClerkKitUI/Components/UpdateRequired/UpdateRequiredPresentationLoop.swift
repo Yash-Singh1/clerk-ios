@@ -5,13 +5,14 @@
 
 #if os(iOS) || os(macOS)
 
+import ClerkKit
+import Combine
 import Foundation
-import Observation
 
 @MainActor
 final class UpdateRequiredPresentationLoop {
   private let update: @MainActor () -> Void
-  private var generation = 0
+  private var observation: AnyCancellable?
   private var updateIsScheduled = false
 
   private(set) var isStarted = false
@@ -20,14 +21,17 @@ final class UpdateRequiredPresentationLoop {
     self.update = update
   }
 
-  func start() {
+  func start(clerk: Clerk) {
     guard !isStarted else { return }
     isStarted = true
-    generation += 1
-    observe(generation: generation)
+    observation = clerk.$appVersionSupportStatus.dropFirst().sink { [weak self] _ in
+      self?.scheduleUpdate()
+    }
+    update()
   }
 
   func stop() {
+    observation = nil
     isStarted = false
   }
 
@@ -42,17 +46,6 @@ final class UpdateRequiredPresentationLoop {
       updateIsScheduled = false
       if isStarted {
         update()
-      }
-    }
-  }
-
-  private func observe(generation: Int) {
-    guard isStarted, generation == self.generation else { return }
-    withObservationTracking {
-      update()
-    } onChange: { [weak self] in
-      Task { @MainActor in
-        self?.observe(generation: generation)
       }
     }
   }

@@ -11,7 +11,7 @@ struct OrganizationVerifiedDomainsView: View {
   @Environment(Clerk.self) private var clerk
   @Environment(\.clerkTheme) private var theme
 
-  @State private var store = OrganizationScopedStore { OrganizationDomainsDataSource(scope: $0) }
+  @StateObject private var store = OrganizationScopedStore { OrganizationDomainsDataSource(scope: $0) }
   @State private var presentedDomainFlow: PresentedDomainFlow?
 
   private var scope: OrganizationScope? {
@@ -266,7 +266,7 @@ private struct OrganizationDomainVerificationFlowSheet: View {
   let onDomainChanged: @MainActor () -> Void
 
   @State private var path: [Destination] = []
-  @State private var codeLimiter = CodeLimiter()
+  @StateObject private var codeLimiter = CodeLimiter()
 
   private enum Destination: Hashable {
     case verifyCode(OrganizationDomain, affiliationEmailAddress: String)
@@ -318,6 +318,7 @@ private enum PresentedDomainFlow: Identifiable {
   }
 }
 
+@available(iOS 17.0, macOS 14.0, *)
 #Preview("Verified Domains") {
   @Previewable @State var navigationPath = NavigationPath()
 

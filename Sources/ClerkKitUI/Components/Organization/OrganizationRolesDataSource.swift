@@ -5,17 +5,16 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
-import Observation
 
 @MainActor
-@Observable
 final class OrganizationRolesDataSource: OrganizationScopedContent {
   private static let pageSize = 20
 
   let scope: OrganizationScope
   let list: OrganizationPagedList<RoleResource, Void>
-  var error: Error?
+  @Published var error: Error?
 
   var roles: [RoleResource] {
     list.pager.items
@@ -28,6 +27,8 @@ final class OrganizationRolesDataSource: OrganizationScopedContent {
   var isLoading: Bool {
     list.isLoading
   }
+
+  private var changes: AnyCancellable?
 
   init(scope: OrganizationScope) {
     let organization = scope.organization
@@ -47,6 +48,8 @@ final class OrganizationRolesDataSource: OrganizationScopedContent {
     list.onError = { [weak self] error in
       self?.error = error
     }
+    changes = list.objectWillChange
+      .sink { [weak self] in self?.objectWillChange.send() }
   }
 
   func start() {

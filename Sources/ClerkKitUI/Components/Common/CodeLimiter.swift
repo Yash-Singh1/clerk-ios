@@ -5,11 +5,11 @@
 
 #if os(iOS) || os(macOS)
 
+import Combine
 import Foundation
 
 @MainActor
-@Observable
-final class CodeLimiter {
+final class CodeLimiter: ObservableObject {
   static let defaultCooldown: TimeInterval = 30
 
   struct CodeSend {
@@ -17,11 +17,11 @@ final class CodeLimiter {
     fileprivate let overlapsAnotherSend: Bool
   }
 
-  private var cooldownEndsAt: [String: Date] = [:]
-  private(set) var lastCodeSentIdentifier: String?
+  @Published private var cooldownEndsAt: [String: Date] = [:]
+  @Published private(set) var lastCodeSentIdentifier: String?
   private var sendGeneration = 0
   private var sendsInFlight = 0
-  private var now: Date
+  @Published private var now: Date
   private var stopTicking: (() -> Void)?
   private let currentDate: () -> Date
   private let startTicking: (_ tick: @escaping @MainActor () -> Bool) -> () -> Void

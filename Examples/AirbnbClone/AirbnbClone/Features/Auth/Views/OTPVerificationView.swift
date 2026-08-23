@@ -9,7 +9,7 @@ import SwiftUI
 
 struct OTPVerificationView: View {
   @Environment(\.dismiss) private var dismiss
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   let loginMode: LoginMode
 

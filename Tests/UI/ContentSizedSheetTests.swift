@@ -1,6 +1,7 @@
 #if os(iOS)
 
 @testable import ClerkKitUI
+import Combine
 import SwiftUI
 import Testing
 import UIKit
@@ -223,18 +224,17 @@ private final class ContentSizedSheetFixture {
 }
 
 @MainActor
-@Observable
-private final class ContentSizedSheetTestState {
-  var usesContainers = true
-  var isPresented = true
-  var showsNavigationBar = true
-  var rowCount = 1
-  var dynamicTypeSize = DynamicTypeSize.large
-  var contentHeight: CGFloat?
+private final class ContentSizedSheetTestState: ObservableObject {
+  @Published var usesContainers = true
+  @Published var isPresented = true
+  @Published var showsNavigationBar = true
+  @Published var rowCount = 1
+  @Published var dynamicTypeSize = DynamicTypeSize.large
+  @Published var contentHeight: CGFloat?
 }
 
 private struct ContentSizedSheetPresentationProbe: View {
-  @Bindable var state: ContentSizedSheetTestState
+  @ObservedObject var state: ContentSizedSheetTestState
 
   var body: some View {
     Color.clear
@@ -246,7 +246,7 @@ private struct ContentSizedSheetPresentationProbe: View {
 }
 
 private struct ContentSizedSheetProbe: View {
-  let state: ContentSizedSheetTestState
+  @ObservedObject var state: ContentSizedSheetTestState
   @State private var navigationInset: CGFloat?
 
   var body: some View {
@@ -257,7 +257,7 @@ private struct ContentSizedSheetProbe: View {
             ContentSizedSheetTestContent(state: state)
               .contentSizedSheet(additionalHeight: navigationInset)
           }
-          .scrollBounceBehavior(.basedOnSize)
+          .clerkScrollBounceBasedOnSize()
           .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: {
             navigationInset = $0
           }
@@ -275,7 +275,7 @@ private struct ContentSizedSheetProbe: View {
 }
 
 private struct ContentSizedSheetTestContent: View {
-  let state: ContentSizedSheetTestState
+  @ObservedObject var state: ContentSizedSheetTestState
 
   var body: some View {
     VStack(spacing: 16) {

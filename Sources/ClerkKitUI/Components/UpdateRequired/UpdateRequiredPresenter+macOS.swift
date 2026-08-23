@@ -30,7 +30,7 @@ final class UpdateRequiredPresenter: NSObject, ClerkAutomaticPresenter {
     }
 
     observeWindows()
-    loop.start()
+    loop.start(clerk: clerk)
   }
 
   func stop() {

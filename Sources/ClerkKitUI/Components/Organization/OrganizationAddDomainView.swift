@@ -15,7 +15,7 @@ struct OrganizationAddDomainView: View {
   let onDomainChanged: @MainActor () -> Void
 
   @State private var path: [Destination] = []
-  @State private var codeLimiter = CodeLimiter()
+  @StateObject private var codeLimiter = CodeLimiter()
   @State private var domainName = ""
   @State private var error: Error?
 

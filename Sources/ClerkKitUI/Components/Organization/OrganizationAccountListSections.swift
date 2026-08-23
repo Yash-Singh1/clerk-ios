@@ -10,7 +10,7 @@ import SwiftUI
 struct OrganizationAccountListSections: View {
   @Environment(Clerk.self) private var clerk
 
-  let accountList: OrganizationAccountListDataSource
+  @ObservedObject var accountList: OrganizationAccountListDataSource
   let mode: OrganizationAccountListMode
   let onSelection: (OrganizationAccountListSelection) -> Void
   let onCreateOrganization: () -> Void
@@ -172,7 +172,7 @@ private struct OrganizationAccountInvitationRow: View {
   @Environment(\.locale) private var locale
 
   let invitation: UserOrganizationInvitation
-  let accountList: OrganizationAccountListDataSource
+  @ObservedObject var accountList: OrganizationAccountListDataSource
   let onSelectOrganization: (String) -> Void
 
   private var roleName: String {
@@ -215,7 +215,7 @@ private struct OrganizationAccountInvitationRow: View {
 
 private struct OrganizationAccountSuggestionRow: View {
   let suggestion: OrganizationSuggestion
-  let accountList: OrganizationAccountListDataSource
+  @ObservedObject var accountList: OrganizationAccountListDataSource
 
   var body: some View {
     if suggestion.isAccepted {

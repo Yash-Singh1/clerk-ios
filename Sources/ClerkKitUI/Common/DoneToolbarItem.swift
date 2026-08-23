@@ -28,7 +28,8 @@ struct DoneToolbarItem: ToolbarContent {
       .font(theme.fonts.body)
       .fontWeight(.semibold)
     #if os(iOS)
-    return title.foregroundStyle(theme.colors.primary)
+    if #available(iOS 17, *) { return title.foregroundStyle(theme.colors.primary) }
+    return title.foregroundColor(theme.colors.primary)
     #else
     return title
     #endif

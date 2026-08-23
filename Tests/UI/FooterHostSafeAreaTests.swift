@@ -307,9 +307,9 @@ private struct FooterInsetProbe: View {
           } action: { frame in
             recorder.footerFrame = frame
           }
-          .onChange(of: [safeArea.containerInset, safeArea.hostInset], initial: true) {
+          .onChange(of: [safeArea.containerInset, safeArea.hostInset], initial: true, perform: {
             recorder.safeArea = safeArea
-          }
+          })
       }
       .environment(\.layoutDirection, .leftToRight)
   }

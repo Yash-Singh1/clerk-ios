@@ -45,7 +45,7 @@ struct EmailPasswordView: View {
 }
 
 struct EmailPasswordSignInView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var password = ""
 
@@ -80,7 +80,7 @@ struct EmailPasswordSignInView: View {
 }
 
 struct EmailPasswordSignUpView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var password = ""
   @State private var code = ""

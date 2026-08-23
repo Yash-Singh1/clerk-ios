@@ -62,7 +62,7 @@ public struct OrganizationListView: View {
   private let title: LocalizedStringKey
   private let subtitle: LocalizedStringKey?
 
-  @State var accountLists = OrganizationScopedStore { OrganizationAccountListDataSource(scope: $0) }
+  @StateObject var accountLists: OrganizationScopedStore<OrganizationAccountListDataSource>
   @State private var internalPath = NavigationPath()
   @State private var initialPathCount = 0
   @State private var isSelectingAccount = false
@@ -134,6 +134,8 @@ public struct OrganizationListView: View {
     title: LocalizedStringKey,
     subtitle: LocalizedStringKey?
   ) {
+    let accountLists = OrganizationScopedStore { OrganizationAccountListDataSource(scope: $0) }
+    _accountLists = StateObject(wrappedValue: accountLists)
     self.hidePersonal = hidePersonal
     self.isDismissible = isDismissible
     self.skipInvitationScreen = skipInvitationScreen

@@ -45,7 +45,7 @@ struct EmailCodeView: View {
 }
 
 struct EmailCodeSignInView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var code = ""
   @State private var isVerifying = false
@@ -109,7 +109,7 @@ struct EmailCodeSignInView: View {
 }
 
 struct EmailCodeSignUpView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var code = ""
   @State private var isVerifying = false

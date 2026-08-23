@@ -21,7 +21,7 @@ import SwiftUI
 ///
 /// ```swift
 /// struct ProfileView: View {
-///   @Environment(Clerk.self) private var clerk
+///   @EnvironmentObject private var clerk: Clerk
 ///
 ///   var body: some View {
 ///     Group {
@@ -126,8 +126,8 @@ public struct UserProfileView<Route: Hashable, Destination: View>: View {
   @State private var detailPages = UserProfilePushedPages<UserProfileSelection<Route>>()
   @State private var pathsAreInSplitLayout = false
   @State private var availableWidth: CGFloat?
-  @State private var sheetNavigation = UserProfileSheetNavigation()
-  @State private var codeLimiter = CodeLimiter()
+  @StateObject private var sheetNavigation = UserProfileSheetNavigation()
+  @StateObject private var codeLimiter = CodeLimiter()
   @State private var error: Error?
 
   init(
@@ -543,7 +543,7 @@ extension UserProfileView {
     NavigationSplitView(columnVisibility: .constant(.all)) {
       // Removing the toolbar item after setting the column width drops the width.
       profileContent(user: user)
-        .toolbar(removing: .sidebarToggle)
+        .clerkRemoveSidebarToggle()
         .navigationSplitViewColumnWidth(min: 260, ideal: 320, max: 400)
     } detail: {
       NavigationStack(path: $detailPath) {
@@ -1092,6 +1092,7 @@ struct UserProfileCustomRowOccurrences<Route: Hashable> {
     .environment(\.clerkTheme, .clerk)
 }
 
+@available(iOS 17.0, macOS 14.0, *)
 #Preview("Embedded in parent NavigationStack") {
   @Previewable @State var navigationPath = NavigationPath()
 

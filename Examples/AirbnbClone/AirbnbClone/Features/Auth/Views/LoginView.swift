@@ -13,7 +13,7 @@ extension EnvironmentValues {
 
 struct LoginView: View {
   @Environment(\.dismiss) private var dismiss
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @Environment(Router.self) private var router
 
   @State private var loginMode: LoginMode.Method = .phone

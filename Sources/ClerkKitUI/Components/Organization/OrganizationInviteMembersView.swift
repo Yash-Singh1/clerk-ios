@@ -15,7 +15,7 @@ struct OrganizationInviteMembersView: View {
   private let exitAction: OrganizationInviteMembersExitAction
   private let onComplete: ((OrganizationInviteMembersCompletion) async -> Void)?
 
-  @State private var rolesStore = OrganizationScopedStore { OrganizationRolesDataSource(scope: $0) }
+  @StateObject private var rolesStore = OrganizationScopedStore { OrganizationRolesDataSource(scope: $0) }
   @State private var emailAddresses: [String] = []
   @State private var selectedRoleKey = ""
   @State private var error: Error?

@@ -6,29 +6,29 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
 import SwiftUI
 
 @MainActor
-@Observable
-final class AuthState {
+final class AuthState: ObservableObject {
   let mode: AuthView.Mode
 
-  private(set) var persistsIdentifiers: Bool = true
+  @Published private(set) var persistsIdentifiers: Bool = true
 
-  private(set) var hasInitialIdentifier: Bool = false
+  @Published private(set) var hasInitialIdentifier: Bool = false
 
-  private(set) var authStartIdentifierWasPrefilled: Bool = false
+  @Published private(set) var authStartIdentifierWasPrefilled: Bool = false
 
-  private(set) var authStartPhoneNumberWasPrefilled: Bool = false
+  @Published private(set) var authStartPhoneNumberWasPrefilled: Bool = false
 
-  private(set) var hasInitialFirstName: Bool = false
+  @Published private(set) var hasInitialFirstName: Bool = false
 
-  private(set) var hasInitialLastName: Bool = false
+  @Published private(set) var hasInitialLastName: Bool = false
 
-  private(set) var prefilledFieldsAreLocked = false
+  @Published private(set) var prefilledFieldsAreLocked = false
 
-  private(set) var unsafeMetadata: JSON?
+  @Published private(set) var unsafeMetadata: JSON?
 
   private var environmentRefreshCheckpoint: Clerk.EnvironmentRefreshCheckpoint?
 
@@ -57,7 +57,7 @@ final class AuthState {
     }
   }
 
-  var authStartIdentifier = "" {
+  @Published var authStartIdentifier = "" {
     didSet {
       if persistsIdentifiers {
         userDefaults.set(authStartIdentifier, forKey: Self.identifierStorageKey)
@@ -65,7 +65,7 @@ final class AuthState {
     }
   }
 
-  var authStartPhoneNumber = "" {
+  @Published var authStartPhoneNumber = "" {
     didSet {
       if persistsIdentifiers {
         userDefaults.set(authStartPhoneNumber, forKey: Self.phoneNumberStorageKey)
@@ -73,7 +73,7 @@ final class AuthState {
     }
   }
 
-  var authStartPhoneNumberFieldIsActive = false {
+  @Published var authStartPhoneNumberFieldIsActive = false {
     didSet {
       if persistsIdentifiers {
         userDefaults.set(authStartPhoneNumberFieldIsActive, forKey: Self.phoneNumberFieldIsActiveStorageKey)
@@ -137,18 +137,18 @@ final class AuthState {
     LastUsedAuth.storeIdentifierType(identifierType, userDefaults: userDefaults)
   }
 
-  var signInPassword = ""
-  var signInNewPassword = ""
-  var signInConfirmNewPassword = ""
-  var signInBackupCode = ""
+  @Published var signInPassword = ""
+  @Published var signInNewPassword = ""
+  @Published var signInConfirmNewPassword = ""
+  @Published var signInBackupCode = ""
 
-  var signUpFirstName = ""
-  var signUpLastName = ""
-  var signUpPassword = ""
-  var signUpUsername = ""
-  var signUpEmailAddress = ""
-  var signUpPhoneNumber = ""
-  var signUpLegalAccepted = false
+  @Published var signUpFirstName = ""
+  @Published var signUpLastName = ""
+  @Published var signUpPassword = ""
+  @Published var signUpUsername = ""
+  @Published var signUpEmailAddress = ""
+  @Published var signUpPhoneNumber = ""
+  @Published var signUpLegalAccepted = false
 }
 
 enum AuthStartField {

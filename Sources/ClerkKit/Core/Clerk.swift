@@ -4,14 +4,14 @@
 
 // swiftlint:disable file_length
 
+import Combine
 import Foundation
 
 /**
  This is the main entrypoint class for the clerk package. It contains a number of methods and properties for interacting with the Clerk API.
  */
 @MainActor
-@Observable
-public final class Clerk {
+public final class Clerk: ObservableObject {
   /// The shared Clerk instance.
   ///
   /// Accessing this property before calling `Clerk.configure(publishableKey:options:)` will trigger an assertion failure in debug builds.
@@ -50,7 +50,7 @@ public final class Clerk {
   }
 
   /// The Client object for the current device.
-  public internal(set) var client: Client? {
+  @Published public internal(set) var client: Client? {
     didSet {
       if SessionUtils.sessionChanged(previousClient: oldValue, currentClient: client) {
         auth.send(.sessionChanged(oldValue: oldValue?.currentSession, newValue: client?.currentSession))
@@ -113,7 +113,7 @@ public final class Clerk {
   }
 
   /// A dictionary of a user's active sessions on all devices.
-  public internal(set) var sessionsByUserId: [String: [Session]] = [:]
+  @Published public internal(set) var sessionsByUserId: [String: [Session]] = [:]
 
   /// Server timestamp from the response that last updated the local client.
   /// Used as a cross-device ordering key, since it comes from a
@@ -139,7 +139,7 @@ public final class Clerk {
   }
 
   /// The Clerk environment for the instance.
-  public internal(set) var environment: Environment? {
+  @Published public internal(set) var environment: Environment? {
     didSet {
       if environment != nil {
         emitInternalStateChange(.environmentDidChange)
@@ -156,19 +156,17 @@ public final class Clerk {
   /// Read this to show your own update screen when you set
   /// ``Clerk/Options/updateRequiredViewEnabled`` to `false`, and on watchOS, tvOS and visionOS,
   /// where ClerkKitUI has no update screen.
-  public internal(set) var appVersionSupportStatus: AppVersionSupportStatus = .supported(currentVersion: AppBuild.current.version)
+  @Published public internal(set) var appVersionSupportStatus: AppVersionSupportStatus = .supported(currentVersion: AppBuild.current.version)
 
-  @ObservationIgnored
   var appVersionSupport = AppVersionSupportState()
 
-  @ObservationIgnored
   var automaticPresenter: (any ClerkAutomaticPresenter)?
 
   package struct EnvironmentRefreshCheckpoint: Equatable {
     fileprivate let revision: Int
   }
 
-  private var environmentRefreshRevision = 0
+  @Published private var environmentRefreshRevision = 0
 
   package var environmentRefreshCheckpoint: EnvironmentRefreshCheckpoint {
     .init(revision: environmentRefreshRevision)
@@ -183,30 +181,25 @@ public final class Clerk {
     dependencies.configurationManager.frontendApiUrl
   }
 
-  @ObservationIgnored
   lazy var identityController = ClerkIdentityController(clerk: self)
 
-  @ObservationIgnored
   private lazy var installedRuntime = Self.makeUnconfiguredRuntime(clerk: self)
 
   private(set) var runtime: ClerkRuntime {
     get {
-      access(keyPath: \.runtime)
-      return installedRuntime
+      installedRuntime
     }
     set {
-      withMutation(keyPath: \.runtime) {
-        installedRuntime = newValue
-      }
+      objectWillChange.send()
+      installedRuntime = newValue
     }
   }
 
   var dependencies: any Dependencies {
     get { runtime.dependencies }
     set {
-      withMutation(keyPath: \.runtime) {
-        installedRuntime.dependencies = newValue
-      }
+      objectWillChange.send()
+      installedRuntime.dependencies = newValue
     }
   }
 
@@ -214,9 +207,9 @@ public final class Clerk {
   /// Owned by Clerk to ensure stable identity across accesses to `auth`.
   private let authEventEmitter = EventEmitter<AuthEvent>()
   private let urlHandlingCoordinator = URLHandlingCoordinator()
-  package private(set) var callbackContinuation: TransferFlowResult?
+  @Published package private(set) var callbackContinuation: TransferFlowResult?
 
-  var authFlowCoordinator = AuthFlowCoordinator()
+  @Published var authFlowCoordinator = AuthFlowCoordinator()
 
   /// The main entry point for all authentication operations.
   ///

@@ -4,11 +4,11 @@
 
 #if os(iOS) || os(macOS)
 
+import Combine
 import Foundation
-import Observation
 
 @MainActor
-protocol OrganizationScopedContent: AnyObject, Observable {
+protocol OrganizationScopedContent: ObservableObject where ObjectWillChangePublisher == ObservableObjectPublisher {
   associatedtype Scope: Equatable & Sendable
 
   var scope: Scope { get }
@@ -17,10 +17,10 @@ protocol OrganizationScopedContent: AnyObject, Observable {
 }
 
 @MainActor
-@Observable
-final class OrganizationScopedStore<Content: OrganizationScopedContent> {
-  private var content: Content?
-  @ObservationIgnored private let make: @MainActor (Content.Scope) -> Content
+final class OrganizationScopedStore<Content: OrganizationScopedContent>: ObservableObject {
+  @Published private var content: Content?
+  private var changes: AnyCancellable?
+  private let make: @MainActor (Content.Scope) -> Content
 
   init(make: @escaping @MainActor (Content.Scope) -> Content) {
     self.make = make
@@ -33,8 +33,10 @@ final class OrganizationScopedStore<Content: OrganizationScopedContent> {
   func bind(_ scope: Content.Scope?) {
     guard scope != content?.scope else { return }
 
+    changes = nil
     content?.retire()
     content = scope.map(make)
+    changes = content?.objectWillChange.sink { [weak self] in self?.objectWillChange.send() }
     content?.start()
   }
 

@@ -49,7 +49,7 @@ struct UpdateRequiredContentView: View {
       .padding(.horizontal, 24)
       .padding(.top, 60)
     }
-    .scrollBounceBehavior(.basedOnSize)
+    .clerkScrollBounceBasedOnSize()
     .safeAreaInset(edge: .bottom, spacing: 0) {
       actions
     }

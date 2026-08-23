@@ -28,7 +28,7 @@ final class UpdateRequiredPresenter: NSObject, ClerkAutomaticPresenter {
     }
 
     observeScenes()
-    loop.start()
+    loop.start(clerk: clerk)
   }
 
   func stop() {

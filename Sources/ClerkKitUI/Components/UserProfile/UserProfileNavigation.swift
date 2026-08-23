@@ -5,19 +5,19 @@
 
 #if os(iOS) || os(macOS)
 
+import Combine
 import Foundation
 import SwiftUI
 
 @MainActor
-@Observable
-final class UserProfileSheetNavigation {
-  var accountSwitcherIsPresented = false
+final class UserProfileSheetNavigation: ObservableObject {
+  @Published var accountSwitcherIsPresented = false
 
-  var authViewIsPresented = false
+  @Published var authViewIsPresented = false
 
-  var chooseMfaTypeIsPresented = false
+  @Published var chooseMfaTypeIsPresented = false
 
-  var presentedAddMfaType: UserProfileAddMfaView.PresentedView?
+  @Published var presentedAddMfaType: UserProfileAddMfaView.PresentedView?
 }
 
 /// Navigation API for navigating from custom rows to custom destinations inside
@@ -31,11 +31,10 @@ final class UserProfileSheetNavigation {
 /// Custom destination views can read this value using:
 ///
 /// ```swift
-/// @Environment(UserProfileNavigator<MyRoute>.self) private var navigation
+/// @EnvironmentObject private var navigation: UserProfileNavigator<MyRoute>
 /// ```
 @MainActor
-@Observable
-public final class UserProfileNavigator<Route: Hashable> {
+public final class UserProfileNavigator<Route: Hashable>: ObservableObject {
   private let pushRow: @MainActor (Route) -> Void
   private let popAction: @MainActor () -> Void
   private let popToRootAction: @MainActor () -> Void
@@ -131,8 +130,7 @@ enum UserProfileDismissAction {
 /// Internal built-in-only adapter for Clerk-owned child views that should not know about
 /// the host app's custom `Route` type but still need to trigger profile navigation.
 @MainActor
-@Observable
-final class UserProfileBuiltInRouter {
+final class UserProfileBuiltInRouter: ObservableObject {
   private let pushDestination: @MainActor (UserProfileBuiltInDestination) -> Void
   private let dismissAction: @MainActor (UserProfileDismissAction) -> Void
 

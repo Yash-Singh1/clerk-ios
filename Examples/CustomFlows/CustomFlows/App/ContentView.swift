@@ -7,7 +7,7 @@ import ClerkKit
 import SwiftUI
 
 struct ContentView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   var body: some View {
     if clerk.user != nil {

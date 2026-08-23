@@ -8,7 +8,7 @@ import ClerkKit
 import SwiftUI
 
 struct OrganizationMembershipRequestsTabView: View {
-  let dataSource: OrganizationMembersDataSource
+  @ObservedObject var dataSource: OrganizationMembersDataSource
 
   var body: some View {
     OrganizationAccountPaginatedList(

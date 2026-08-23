@@ -131,7 +131,7 @@ struct UserProfileAddMfaView: View {
       #if os(macOS)
       .frame(minWidth: 460, maxWidth: 620)
       #endif
-      .scrollBounceBehavior(.basedOnSize)
+      .clerkScrollBounceBasedOnSize()
       .onGeometryChange(for: CGFloat.self) { geometry in
         geometry.safeAreaInsets.top
       } action: { navigationInset = $0 }

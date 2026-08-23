@@ -11,6 +11,7 @@ import SwiftUI
 /// Sheets in Designed for iPad and Mac Catalyst apps don't inherit the presenter's observable environment objects,
 /// and a navigation destination can be built without the observable objects set on its `NavigationStack`'s root view,
 /// or, on iOS, without some of the ones set above the stack.
+@MainActor
 struct ClerkUIContext: DynamicProperty {
   @Environment(Clerk.self) private var clerk: Clerk?
   @Environment(CodeLimiter.self) private var codeLimiter: CodeLimiter?

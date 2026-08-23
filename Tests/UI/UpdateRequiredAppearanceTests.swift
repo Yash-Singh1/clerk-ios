@@ -172,9 +172,9 @@ private enum AppearanceProbe {
 }
 
 private struct AppearanceProbeView: View {
-  @Environment(\.clerkTheme) private var theme
-  @Environment(\.clerkAppIcon) private var appIcon
-  @Environment(\.clerkAppIconMaxHeight) private var appIconMaxHeight
+  @SwiftUI.Environment(\.clerkTheme) private var theme
+  @SwiftUI.Environment(\.clerkAppIcon) private var appIcon
+  @SwiftUI.Environment(\.clerkAppIconMaxHeight) private var appIconMaxHeight
 
   var body: some View {
     Color.clear
@@ -182,9 +182,9 @@ private struct AppearanceProbeView: View {
         AppearanceProbe.primaryColor = theme.colors.primary
         AppearanceProbe.appIcon = appIcon
       }
-      .onChange(of: appIconMaxHeight, initial: true) { _, height in
+      .onChange(of: appIconMaxHeight, initial: true, perform: { _, height in
         AppearanceProbe.appIconMaxHeight = height
-      }
+      })
   }
 }
 

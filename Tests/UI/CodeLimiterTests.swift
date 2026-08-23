@@ -1,6 +1,7 @@
 #if os(iOS) || os(macOS)
 
 @testable import ClerkKitUI
+import Combine
 import Foundation
 import os
 import Testing
@@ -19,7 +20,7 @@ struct CodeLimiterTests {
 
     for remainingCooldown in (0 ..< 5).reversed() {
       currentDate += 1
-      #expect(publishesUpdate(when: { _ = tick?() }) { limiter.remainingCooldown(for: "identifier") })
+      #expect(publishesUpdate(limiter) { _ = tick?() })
       #expect(limiter.remainingCooldown(for: "identifier") == remainingCooldown)
     }
     #expect(tick == nil)
@@ -100,11 +101,12 @@ struct CodeLimiterTests {
     #expect(limiter.lastCodeSentIdentifier == "phone_a")
   }
 
-  private func publishesUpdate(when change: () -> Void, _ read: () -> Int) -> Bool {
+  private func publishesUpdate(_ limiter: CodeLimiter, when change: () -> Void) -> Bool {
     let didChange = OSAllocatedUnfairLock(initialState: false)
-    _ = withObservationTracking(read) {
+    let observation = limiter.objectWillChange.sink {
       didChange.withLock { $0 = true }
     }
+    defer { observation.cancel() }
     change()
     return didChange.withLock { $0 }
   }

@@ -5,22 +5,30 @@
 
 #if os(iOS) || os(macOS)
 
+import Combine
 import os
 import SwiftUI
 
 @MainActor
-@Observable
-final class PresentedAppearanceStore {
+final class PresentedAppearanceStore: ObservableObject {
   static let shared = PresentedAppearanceStore()
 
-  var theme: ClerkTheme?
-  var appIcon: Image?
-  var appIconMaxHeight: CGFloat?
+  @Published var theme: ClerkTheme?
+  @Published var appIcon: Image?
+  @Published var appIconMaxHeight: CGFloat?
 }
 
 extension View {
   func presentedAppearance(_ store: PresentedAppearanceStore) -> some View {
-    environment(\.clerkThemeWithoutRecording, store.theme ?? .default)
+    modifier(PresentedAppearanceModifier(store: store))
+  }
+}
+
+private struct PresentedAppearanceModifier: ViewModifier {
+  @ObservedObject var store: PresentedAppearanceStore
+
+  func body(content: Content) -> some View {
+    content.environment(\.clerkThemeWithoutRecording, store.theme ?? .default)
       .environment(\.clerkAppIcon, store.appIcon)
       .environment(\.clerkAppIconMaxHeight, store.appIconMaxHeight ?? EnvironmentValues().clerkAppIconMaxHeight)
   }

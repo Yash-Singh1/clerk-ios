@@ -63,7 +63,7 @@ struct SignInPasswordActionsViewTests {
 }
 
 private struct PasswordActionsViewFixture: View {
-  @Environment(\.clerkTheme) private var theme
+  @SwiftUI.Environment(\.clerkTheme) private var theme
   let legacySpacing: CGFloat?
   let includesUseAnotherMethod: Bool
 

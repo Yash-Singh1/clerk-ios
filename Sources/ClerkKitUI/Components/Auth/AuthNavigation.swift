@@ -6,13 +6,13 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
 import SwiftUI
 
 @MainActor
-@Observable
-final class AuthNavigation {
-  var path: [AuthView.Destination] = [] {
+final class AuthNavigation: ObservableObject {
+  @Published var path: [AuthView.Destination] = [] {
     didSet {
       if oldValue != path {
         revision &+= 1
@@ -20,9 +20,9 @@ final class AuthNavigation {
     }
   }
 
-  @ObservationIgnored private var revision = 0
+  private var revision = 0
 
-  var preferredEmailStrategy: FactorStrategy?
+  @Published var preferredEmailStrategy: FactorStrategy?
 
   init(preferredEmailStrategy: FactorStrategy? = nil) {
     self.preferredEmailStrategy = preferredEmailStrategy

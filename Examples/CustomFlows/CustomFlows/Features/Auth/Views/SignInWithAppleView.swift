@@ -8,7 +8,7 @@ import ClerkKit
 import SwiftUI
 
 struct SignInWithAppleView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var showDocs = false
 
   var body: some View {

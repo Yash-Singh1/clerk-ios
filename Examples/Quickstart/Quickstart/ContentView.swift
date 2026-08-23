@@ -8,7 +8,7 @@ import ClerkKitUI
 import SwiftUI
 
 struct ContentView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var authViewIsPresented = false
 
   var body: some View {

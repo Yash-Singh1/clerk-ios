@@ -12,7 +12,7 @@ struct OrganizationMembersView: View {
   @Environment(\.clerkTheme) private var theme
 
   @State private var selectedTab: OrganizationMembersTab = .members
-  @State private var store = OrganizationScopedStore { OrganizationMembersDataSource(scope: $0) }
+  @StateObject private var store = OrganizationScopedStore { OrganizationMembersDataSource(scope: $0) }
   @State private var inviteMembersIsPresented = false
 
   private var scope: OrganizationScope? {

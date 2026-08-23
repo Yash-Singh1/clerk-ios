@@ -46,7 +46,7 @@ struct E2EHostView: View {
     }
   }
 
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   let configuration: E2EConfiguration
 

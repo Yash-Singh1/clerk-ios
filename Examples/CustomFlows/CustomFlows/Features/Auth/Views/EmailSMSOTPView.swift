@@ -30,7 +30,7 @@ struct EmailPhoneOTPView: View {
 }
 
 struct EmailPhoneOTPSignInView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var phoneNumber = ""
   @State private var code = ""
@@ -111,7 +111,7 @@ struct EmailPhoneOTPSignInView: View {
 }
 
 struct EmailPhoneOTPSignUpView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var phoneNumber = ""
   @State private var code = ""

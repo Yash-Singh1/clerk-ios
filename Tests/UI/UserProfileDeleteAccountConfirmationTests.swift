@@ -99,7 +99,7 @@ private struct ConfirmationHost: View {
           .environment(UserProfileBuiltInRouter(push: { _ in }, dismissAction: { _ in }))
           .onAppear { presentation.confirmationAppeared = true }
       }
-      .onChange(of: confirmationIsPresented) { _, isPresented in
+      .onChange(of: confirmationIsPresented) { isPresented in
         presentation.isPresented = isPresented
       }
   }

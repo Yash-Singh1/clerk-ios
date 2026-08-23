@@ -12,7 +12,7 @@ struct SessionTaskChooseOrganizationView: View {
   @Environment(\.clerkTheme) private var theme
   @Environment(AuthNavigation.self) private var navigation
 
-  @State private var accountLists = OrganizationScopedStore { OrganizationAccountListDataSource(scope: $0) }
+  @StateObject private var accountLists = OrganizationScopedStore { OrganizationAccountListDataSource(scope: $0) }
   @State private var isSelectingOrganization = false
 
   let token: AuthFlowPresentationToken

@@ -132,7 +132,7 @@ private struct SheetHost: View {
         UserProfileView(isDismissible: isDismissible)
           .onAppear { presentation.profileAppeared = true }
       }
-      .onChange(of: profileIsPresented) { _, isPresented in
+      .onChange(of: profileIsPresented) { isPresented in
         presentation.isPresented = isPresented
       }
   }
@@ -160,7 +160,7 @@ private struct EmbeddedHost: View {
         }
     }
     .onAppear { pathCount.value = path.count }
-    .onChange(of: path.count) { _, count in pathCount.value = count }
+    .onChange(of: path.count) { count in pathCount.value = count }
   }
 }
 

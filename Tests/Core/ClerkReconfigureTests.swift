@@ -1,8 +1,8 @@
 @testable import ClerkKit
+import Combine
 import ConcurrencyExtras
 import Foundation
 import Mocker
-import Observation
 import Testing
 
 @MainActor
@@ -57,11 +57,8 @@ struct ClerkReconfigureTests {
   func reconfigureNotifiesObserversOfConfigurationValues() async throws {
     let clerk = Clerk.shared
     let didChange = LockIsolated(false)
-    withObservationTracking {
-      _ = clerk.publishableKey
-    } onChange: {
-      didChange.setValue(true)
-    }
+    let observation = clerk.objectWillChange.sink { didChange.setValue(true) }
+    defer { observation.cancel() }
 
     let reconfigured = try await Clerk.reconfigure(publishableKey: publishableKey(for: "ca.clerk.example.com"))
     defer { reconfigured.cleanupManagers() }

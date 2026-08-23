@@ -10,7 +10,7 @@ import SwiftUI
 /// A leaf view that isolates timer-driven countdown updates.
 /// Only this view re-renders every second, not the code view that holds it.
 struct ResendCodeButton: View {
-  let codeLimiter: CodeLimiter
+  @ObservedObject var codeLimiter: CodeLimiter
   let identifier: String
   let theme: ClerkTheme
   let action: () async -> Void

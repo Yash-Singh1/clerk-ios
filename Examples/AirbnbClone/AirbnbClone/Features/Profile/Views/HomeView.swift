@@ -7,7 +7,7 @@ import ClerkKit
 import SwiftUI
 
 struct HomeView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @Environment(\.colorScheme) private var colorScheme
 
   private var pageBackground: Color {

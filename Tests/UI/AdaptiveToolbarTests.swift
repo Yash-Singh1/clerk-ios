@@ -1,6 +1,7 @@
 #if os(iOS)
 
 @_spi(FrameworkIntegration) @testable import ClerkKitUI
+import Combine
 import SwiftUI
 import Testing
 import UIKit
@@ -145,15 +146,14 @@ private final class AdaptiveToolbarFixture {
 }
 
 @MainActor
-@Observable
-private final class AdaptiveToolbarState {
-  var path: [Int] = []
-  var hostBackCount = 0
-  var closeCount = 0
+private final class AdaptiveToolbarState: ObservableObject {
+  @Published var path: [Int] = []
+  @Published var hostBackCount = 0
+  @Published var closeCount = 0
 }
 
 private struct AdaptiveToolbarProbe: View {
-  @Bindable var state: AdaptiveToolbarState
+  @ObservedObject var state: AdaptiveToolbarState
   let hasHostBackAction: Bool
 
   var body: some View {

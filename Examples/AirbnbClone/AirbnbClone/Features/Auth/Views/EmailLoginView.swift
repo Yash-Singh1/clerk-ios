@@ -7,7 +7,7 @@ import ClerkKit
 import SwiftUI
 
 struct EmailLoginView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @Environment(Router.self) private var router
   @Environment(\.otpLoginMode) private var otpLoginMode
 

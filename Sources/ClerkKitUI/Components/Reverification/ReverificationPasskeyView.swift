@@ -35,7 +35,7 @@ struct ReverificationPasskeyView: View {
           Image(systemName: "faceid")
             .resizable()
             .symbolRenderingMode(.palette)
-            .symbolEffect(.bounce.down, options: .nonRepeating, value: animateSymbol)
+            .clerkPasskeyBounce(value: animateSymbol)
             .foregroundStyle(theme.colors.foreground, theme.colors.primary)
             .scaledToFit()
             .frame(width: 64, height: 64)

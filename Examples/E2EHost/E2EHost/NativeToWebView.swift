@@ -15,7 +15,7 @@ struct NativeToWebView: View {
     case failed(code: String)
   }
 
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   let onDone: () -> Void
 

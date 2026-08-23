@@ -12,7 +12,7 @@ struct CustomReverifyView: View {
     case code
   }
 
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   let onReverified: () -> Void
 

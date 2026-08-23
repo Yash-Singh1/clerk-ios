@@ -61,7 +61,7 @@ struct UserProfileAddConnectedAccountView: View {
         .preGlassDetentSheetBackground()
         .contentSizedSheet(additionalHeight: navigationInset)
       }
-      .scrollBounceBehavior(.basedOnSize)
+      .clerkScrollBounceBasedOnSize()
       .onGeometryChange(for: CGFloat.self) { geometry in
         geometry.safeAreaInsets.top
       } action: { navigationInset = $0 }

@@ -9,7 +9,7 @@ import ClerkKit
 import SwiftUI
 
 struct ContentView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
 
   var fullName: String? {
     let name = [clerk.user?.firstName, clerk.user?.lastName]

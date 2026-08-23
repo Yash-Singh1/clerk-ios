@@ -13,8 +13,8 @@ struct ReverificationView: View {
   @Environment(\.clerkTheme) private var theme
   private var dismiss = ClerkDismissAction()
 
-  @State private var flow: ReverificationFlow
-  @State private var codeLimiter = CodeLimiter()
+  @StateObject private var flow: ReverificationFlow
+  @StateObject private var codeLimiter = CodeLimiter()
   @State private var failure: Error?
 
   private let onComplete: @MainActor (_ verifiedSessionId: String?, ReverificationResult) -> Void
@@ -24,7 +24,7 @@ struct ReverificationView: View {
     callerPasswordReset: ReverificationResult.PasswordReset? = nil,
     onComplete: @escaping @MainActor (_ verifiedSessionId: String?, ReverificationResult) -> Void = { _, _ in }
   ) {
-    _flow = State(initialValue: ReverificationFlow(level: level, callerPasswordReset: callerPasswordReset))
+    _flow = StateObject(wrappedValue: ReverificationFlow(level: level, callerPasswordReset: callerPasswordReset))
     self.onComplete = onComplete
   }
 

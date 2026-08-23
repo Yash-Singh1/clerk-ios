@@ -7,7 +7,7 @@ import ClerkKit
 import SwiftUI
 
 struct EnterpriseConnectionsView: View {
-  @Environment(Clerk.self) private var clerk
+  @EnvironmentObject private var clerk: Clerk
   @State private var emailAddress = ""
   @State private var showDocs = false
 

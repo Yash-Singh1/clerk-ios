@@ -5,19 +5,20 @@
 #if os(iOS) || os(macOS)
 
 import ClerkKit
+import Combine
 import Foundation
-import Observation
 
 @MainActor
-@Observable
 final class OrganizationMembersDataSource: OrganizationScopedContent {
   let scope: OrganizationScope
   let members: OrganizationPagedList<OrganizationMembership, String>
   let invitations: OrganizationPagedList<OrganizationInvitation, Void>
   let membershipRequests: OrganizationPagedList<OrganizationMembershipRequest, Void>
   let roles: OrganizationRolesDataSource
-  var membershipSearchText = ""
-  var error: Error?
+  @Published var membershipSearchText = ""
+  @Published var error: Error?
+
+  private var changes: AnyCancellable?
 
   init(scope: OrganizationScope, pageSize: Int = 10) {
     let organization = scope.organization
@@ -52,6 +53,8 @@ final class OrganizationMembersDataSource: OrganizationScopedContent {
     members.onError = reportError
     invitations.onError = reportError
     membershipRequests.onError = reportError
+    changes = Publishers.Merge4(members.objectWillChange, invitations.objectWillChange, membershipRequests.objectWillChange, roles.objectWillChange)
+      .sink { [weak self] in self?.objectWillChange.send() }
   }
 
   func start() {

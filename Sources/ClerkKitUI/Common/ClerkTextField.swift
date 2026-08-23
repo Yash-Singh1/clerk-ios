@@ -82,9 +82,7 @@ struct ClerkTextField: View {
               .accessibilityHidden(isSecure && !revealText)
               .zIndex(revealText ? 1 : 0)
               .focused($focused, equals: .regular)
-              .animation(.default) {
-                $0.opacity(!isSecure || revealText ? 1 : 0)
-              }
+              .clerkAnimatedOpacity(!isSecure || revealText ? 1 : 0, animation: .default, value: revealText)
 
             if isSecure {
               SecureField("", text: secureFieldText)
@@ -98,18 +96,15 @@ struct ClerkTextField: View {
                   try? await Task.sleep(for: .milliseconds(50))
                   secureFieldRefresh.finishRefresh()
                 }
-                .animation(.default) {
-                  $0.opacity(isSecure && !revealText ? 1 : 0)
-                }
+                .clerkAnimatedOpacity(isSecure && !revealText ? 1 : 0, animation: .default, value: revealText)
             }
           }
           .lineLimit(1)
           .font(theme.fonts.body)
           .foregroundStyle(theme.colors.inputForeground)
           .frame(minHeight: 22)
-          .animation(.default.delay(0.2)) {
-            $0.tint(isFocusedOrFilled ? theme.colors.primary : .clear)
-          }
+          .tint(isFocusedOrFilled ? theme.colors.primary : .clear)
+          .animation(.default.delay(0.2), value: isFocusedOrFilled)
           .onChange(of: focused) { _, newValue in
             if newValue != nil {
               focused = revealText ? .regular : .secure
@@ -156,7 +151,7 @@ struct ClerkTextField: View {
             .resizable()
             .scaledToFit()
             .frame(width: 18)
-            .contentTransition(.symbolEffect(.replace))
+            .clerkSymbolReplaceTransition()
             .foregroundStyle(theme.colors.mutedForeground)
         }
         .frame(width: 24)
@@ -241,6 +236,7 @@ struct SecureFieldRefresh {
   }
 }
 
+@available(iOS 17.0, macOS 14.0, *)
 #Preview {
   @Previewable @State var emptyEmail = ""
   @Previewable @State var filledEmail = "user@example.com"

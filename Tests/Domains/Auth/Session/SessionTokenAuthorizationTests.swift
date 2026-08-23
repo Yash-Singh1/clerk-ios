@@ -1,7 +1,7 @@
 @_spi(FrameworkIntegration) @testable import ClerkKit
+import Combine
 import ConcurrencyExtras
 import Foundation
-import Observation
 import Testing
 
 @MainActor
@@ -20,11 +20,9 @@ struct SessionTokenAuthorizationTests {
     let clerk = try await configure(session: session, response: refreshed)
     session = try #require(clerk.session)
     let didChange = LockIsolated(false)
-    let initialValue = withObservationTracking {
-      clerk.has(feature: "widgets")
-    } onChange: {
-      didChange.setValue(true)
-    }
+    let observation = clerk.objectWillChange.sink { didChange.setValue(true) }
+    defer { observation.cancel() }
+    let initialValue = clerk.has(feature: "widgets")
     #expect(initialValue == previouslyAllowed)
     #expect(clerk.has(plan: "gold") == previouslyAllowed)
     #expect(clerk.has(reverification: .strict) == previouslyAllowed)
